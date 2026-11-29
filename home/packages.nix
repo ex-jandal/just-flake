@@ -261,6 +261,7 @@
             matplotlib
 
             requests
+            rich
           ]
         ))
         uv
