@@ -91,6 +91,12 @@
         "nix-command"
         "flakes"
       ];
+
+      connect-timeout = 10;
+      stalled-download-timeout = 30;
+      download-attempts = 10;
+      http-connections = 25;
+
       # - Noctalia binary cache (kept separate from the flake's nixConfig).
       # - doom-emacs-unstraightened cache: without it the first Doom build is a
       #   ~1000-derivation local compile (~30+ min). It is built against that
