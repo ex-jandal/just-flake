@@ -13,6 +13,10 @@
     enable = true;
     qemu = {
       package = pkgs.qemu_full;
+
+      vhostUserPackages = [
+        pkgs.virtiofsd
+      ];
     };
   };
   virtualisation.spiceUSBRedirection.enable = true;

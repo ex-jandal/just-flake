@@ -196,6 +196,7 @@
         # super-productivity
         # anki
         freerdp
+        virtiofsd
       ];
 
       lab = with pkgs; [
