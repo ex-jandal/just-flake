@@ -131,8 +131,6 @@ in
     package = pkgs.wireshark; # the Qt GUI; the default is the CLI-only build
   };
 
-  services.kismet.enable = true;
-
   users.users.abu_jandal.extraGroups = [ "wireshark" ];
 
   programs.appimage = {
