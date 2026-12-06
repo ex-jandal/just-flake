@@ -92,10 +92,10 @@
         "flakes"
       ];
 
-      connect-timeout = 10;
-      stalled-download-timeout = 30;
+      connect-timeout = 100;
+      stalled-download-timeout = 300;
       download-attempts = 10;
-      http-connections = 25;
+      http-connections = 16;
 
       # - Noctalia binary cache (kept separate from the flake's nixConfig).
       # - doom-emacs-unstraightened cache: without it the first Doom build is a
