@@ -692,11 +692,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1794773243,
-        "narHash": "sha256-+Liby2fqrm62iHch4LG/sDyj6FwV1VIIJgUK3zBKUe8=",
+        "lastModified": 1796653467,
+        "narHash": "sha256-kK4ZDLtXJiG+4Wll+ka6/UYglwbMCHvhukUWqzgrqPI=",
         "owner": "crmne",
         "repo": "zapfast",
-        "rev": "b48299fc57da1c451c843309139fbf677063f452",
+        "rev": "3e4650c8080dbf7133f0e60d5604ee069dcf0658",
         "type": "github"
       },
       "original": {
