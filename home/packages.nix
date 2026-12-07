@@ -203,10 +203,9 @@
       ];
 
       lab = with pkgs; [
-        # - unfree, newer than nixpkgs's cisco-packet-tracer_9 (9.0.0). Build
         #   needs the deb registered once: nix-store --add-fixed sha256
         #   ~/Downloads/CiscoPacketTracer_901_Ubuntu_64bit.deb
-        (pkgs.callPackage ./packages/packet-tracer-901.nix { })
+        cisco-packet-tracer_9
         # - gns3-gui: spawns gns3-server locally
         # gns3-gui
         # dynamips
