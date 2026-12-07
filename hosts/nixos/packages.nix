@@ -61,7 +61,6 @@ in
 {
   imports = [
     inputs.helium-flake.nixosModules.default
-    inputs.franken-llama.nixosModules.default
   ];
 
   # - Provide a Wayland session entry so the greeter can offer Niri (pkgs.niri
@@ -116,15 +115,7 @@ in
 
     linuxPackages.usbip
 
-    vulkan-tools
-    llama-cpp-vulkan
   ];
-
-  # services.franken-llama = {
-  #   enable = true;
-  #   acceleration = "vulkan"; # cpu, cuda, rocm, vulkan, dual
-  #   nativeCpu = true;
-  # };
 
   programs.wireshark = {
     enable = true;

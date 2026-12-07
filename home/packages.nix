@@ -197,6 +197,9 @@
         # anki
         freerdp
         virtiofsd
+
+        vulkan-tools
+        llama-cpp-vulkan
       ];
 
       lab = with pkgs; [

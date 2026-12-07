@@ -151,24 +151,6 @@
         "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
-        "lastModified": 1793576659,
-        "narHash": "sha256-V1h85lUaJBQoHFrB2vpXZOE0Ju1MYSnIpsehoVZYlDo=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "ea2630b7470978622c7689a1ff75d2b389175399",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
-    "flake-parts_2": {
-      "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib_2"
-      },
-      "locked": {
         "lastModified": 1790898470,
         "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
         "owner": "hercules-ci",
@@ -215,27 +197,6 @@
       "original": {
         "owner": "numtide",
         "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "franken-llama": {
-      "inputs": {
-        "llama-cpp": "llama-cpp",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795439181,
-        "narHash": "sha256-JhI5xTQ9Sd/T+DlLhaebY56iTKQuWICmgsTpGl13j+Q=",
-        "owner": "bowmanjd",
-        "repo": "franken-llama",
-        "rev": "090db7b05131923cdb3533402c47a36cab829460",
-        "type": "github"
-      },
-      "original": {
-        "owner": "bowmanjd",
-        "repo": "franken-llama",
         "type": "github"
       }
     },
@@ -300,29 +261,6 @@
         "type": "github"
       }
     },
-    "llama-cpp": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "franken-llama",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795428321,
-        "narHash": "sha256-NOoGrWOoTVVEtzr2hGjGQzh1LRgIXiiKa77IzwJnp9Y=",
-        "owner": "ggml-org",
-        "repo": "llama.cpp",
-        "rev": "7d9b931df9bb7c689f067a7fed23e7f5253951f6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ggml-org",
-        "ref": "b12653",
-        "repo": "llama.cpp",
-        "type": "github"
-      }
-    },
     "mimo_manager": {
       "inputs": {
         "nixpkgs": [
@@ -380,21 +318,6 @@
       }
     },
     "nixpkgs-lib": {
-      "locked": {
-        "lastModified": 1793504054,
-        "narHash": "sha256-ThkfL3D/FhCiZFc9+3BtxwuMmpuK+/bGtXCSo1+yVew=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "rev": "7851ba61fd862b277cb6a9cef37394bc18bb94e4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
-    "nixpkgs-lib_2": {
       "locked": {
         "lastModified": 1790477367,
         "narHash": "sha256-oujbxmVKDhci2E4EM3KyAbRUgp5/IsCoiA/LfEF7OOk=",
@@ -492,7 +415,7 @@
     },
     "omp": {
       "inputs": {
-        "flake-parts": "flake-parts_2",
+        "flake-parts": "flake-parts",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -537,7 +460,6 @@
         "arabic-poem": "arabic-poem",
         "artcraft-launcher": "artcraft-launcher",
         "doom-emacs": "doom-emacs",
-        "franken-llama": "franken-llama",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
         "mimo_manager": "mimo_manager",
