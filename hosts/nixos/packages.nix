@@ -108,7 +108,7 @@ in
 
     # - gns3-server: system-level daemon (the GUI lives in home/packages.nix
     #   and spawns the server locally).
-    gns3-server
+    # gns3-server
 
     networkmanagerapplet
     wireguard-tools
