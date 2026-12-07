@@ -8,7 +8,7 @@
   home = {
     username = "abu_jandal";
     homeDirectory = "/home/abu_jandal";
-    stateVersion = "25.05";
+    stateVersion = "26.05";
   };
 
   # - curated daily-use package list.

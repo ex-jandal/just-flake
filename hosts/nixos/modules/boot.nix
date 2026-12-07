@@ -16,11 +16,11 @@
 
     # - systemd initrd — NixOS's fast, minimal equivalent of Arch's booster,
     #   in place of the legacy stage-1 initrd
-    initrd.systemd.enable = true;
+    # initrd.systemd.enable = true;
 
     # - silent boot: hide text spam behind the splash
     consoleLogLevel = 3;
-    initrd.verbose = false;
+    # initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"
