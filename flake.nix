@@ -73,7 +73,10 @@
     #   Do NOT follow nixpkgs: Unstraightened pins its own nixpkgs for the
     #   elisp package set, and following ours breaks that pinning (its binary
     #   cache is built against its own nixpkgs anyway).
-    doom-emacs.url = "github:marienz/nix-doom-emacs-unstraightened";
+    doom-emacs = {
+      url = "github:marienz/nix-doom-emacs-unstraightened";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # - Pango-capable Python for the Arabic Poem Noctalia widget renderer.
     #   No `inputs.nixpkgs.follows`: this flake has no nixpkgs input at all.
