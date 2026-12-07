@@ -115,6 +115,7 @@ in
 
     linuxPackages.usbip
 
+    waydroid-helper
   ];
 
   programs.wireshark = {

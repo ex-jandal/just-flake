@@ -22,6 +22,9 @@
   virtualisation.spiceUSBRedirection.enable = true;
   users.groups.libvirtd.members = [ "abu_jandal" ];
 
+  virtualisation.waydroid.enable = true;
+  users.groups.waydroid.members = [ "abu_jandal" ];
+
   services.tailscale.enable = true;
 
   # programs.wireshark.enable = true;

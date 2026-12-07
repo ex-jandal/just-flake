@@ -153,7 +153,7 @@
         yt-dlp
         imagemagick
         kdePackages.kdenlive
-        inputs.artcraft-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+        # inputs.artcraft-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
         # inkscape
         # audacity
         easyeffects
@@ -232,6 +232,8 @@
         haveged
         wgcf
         wireproxy
+        impala
+        rustnet
       ];
 
       game = with pkgs; [
