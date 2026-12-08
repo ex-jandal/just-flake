@@ -47,7 +47,7 @@
        :term
        eshell
        vterm
-       ;; (ghostel +everywhere)
+       (ghostel +everywhere)
 
        :os
        (:if (featurep :system 'macos) macos)
