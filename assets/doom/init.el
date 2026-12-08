@@ -113,6 +113,7 @@
        tree-sitter
        pdf
        make
+       ein
 
        :app
        calendar

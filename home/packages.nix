@@ -267,6 +267,9 @@
 
             requests
             rich
+            jupyter
+            notebook
+            ipykernel
           ]
         ))
         uv
