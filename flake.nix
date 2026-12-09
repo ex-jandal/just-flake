@@ -40,7 +40,7 @@
     };
 
     rusbmux = {
-      url = "github:abdullah-albanna/rusbmux";
+      url = "github:abdubanna/rusbmux";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

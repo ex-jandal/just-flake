@@ -475,13 +475,13 @@
       "locked": {
         "lastModified": 1795072907,
         "narHash": "sha256-vzmv5fy704Zi15UpAriT4hzdlPilqVi+E/oy7L/+hhY=",
-        "owner": "abdullah-albanna",
+        "owner": "abdubanna",
         "repo": "rusbmux",
         "rev": "92953380f0ebf8c188f0273a58caafce50cb18cb",
         "type": "github"
       },
       "original": {
-        "owner": "abdullah-albanna",
+        "owner": "abdubanna",
         "repo": "rusbmux",
         "type": "github"
       }
