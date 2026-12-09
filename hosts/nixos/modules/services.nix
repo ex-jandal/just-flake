@@ -23,6 +23,8 @@
   users.groups.libvirtd.members = [ "abu_jandal" ];
 
   virtualisation.waydroid.enable = true;
+  # - kernel 7.3 has no legacy iptables; use the nftables backend
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
   users.groups.waydroid.members = [ "abu_jandal" ];
 
   services.tailscale.enable = true;
