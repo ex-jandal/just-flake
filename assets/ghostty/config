@@ -2,12 +2,12 @@ term = xterm-256color
 # --- Font ---
 font-family = "CaskaydiaCove Nerd Font"
 font-thicken = true
-font-size = 15
+font-size = 18
 
 # Set the active shader
 custom-shader = ~/.config/ghostty/shaders/cursor_blaze.glsl
-custom-shader = ~/.config/ghostty/shaders/bettercrt.glsl
-custom-shader = ~/.config/ghostty/shaders/bloom005.glsl
+# custom-shader = ~/.config/ghostty/shaders/bettercrt.glsl
+# custom-shader = ~/.config/ghostty/shaders/bloom005.glsl
 #custom-shader = ~/.config/ghostty/cursor-shaders/cursor_sweep.glsl
 custom-shader = ~/.config/ghostty/cursor-shaders/ripple_cursor.glsl
 
