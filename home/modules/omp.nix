@@ -112,7 +112,6 @@ let
     "npm:@xynogen/pix-pretty"
     "npm:@danchamorro/pi-prompt-enhancer"
     "github:DietrichGebert/ponytail"
-    "npm:@juicesharp/rpiv-ask-user-question"
     "npm:@juicesharp/rpiv-workflow"
   ];
 in
@@ -127,22 +126,6 @@ in
   # Declarative configuration files under ~/.omp/agent
   home.file.".omp/agent/mcp.json".text = builtins.toJSON mcpConfig;
   home.file.".omp/agent/models.json".text = builtins.toJSON modelsConfig;
-
-  # Assets: extensions, agents, skills
-  home.file.".omp/agent/extensions" = {
-    source = ../../assets/aiAgent/extensions;
-    recursive = true;
-  };
-  home.file.".omp/agent/agents/researcher.md".source = ../../assets/aiAgent/agents/researcher.md;
-  home.file.".omp/agent/agents/mermaid-maker.md".source =
-    ../../assets/aiAgent/agents/mermaid-maker.md;
-  home.file.".omp/agent/agents/svg-maker.md".source = ../../assets/aiAgent/agents/svg-maker.md;
-
-  home.file.".omp/agent/skills/brainstorm/SKILL.md".source =
-    ../../assets/aiAgent/skills/brainstorm/SKILL.md;
-  home.file.".omp/agent/skills/visualize/SKILL.md".source =
-    ../../assets/aiAgent/skills/visualize/SKILL.md;
-  home.file.".omp/agent/skills/teach/SKILL.md".source = ../../assets/aiAgent/skills/teach/SKILL.md;
 
   # Writable config.yml with advisory locking support + plugin reconciliation
   home.activation.ompDeclarativeConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
