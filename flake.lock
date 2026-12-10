@@ -410,11 +410,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796630756,
-        "narHash": "sha256-NxPezsigxhAmTNdJjgEgQvbERWV/giX3Xni2DNrU0uQ=",
+        "lastModified": 1796895242,
+        "narHash": "sha256-joqAxyfJydtItCa0jBeQrDobRwLQo0jMqVVz2YR9Bgg=",
         "owner": "nklmilojevic",
         "repo": "omp-flake",
-        "rev": "130fa379e2bf102e462d6e0a9d7f9c8a0ece0158",
+        "rev": "d82db0ff5dbf88a942fe958a026d4226cfb4a88b",
         "type": "github"
       },
       "original": {
