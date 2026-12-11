@@ -73,10 +73,7 @@
     #   Do NOT follow nixpkgs: Unstraightened pins its own nixpkgs for the
     #   elisp package set, and following ours breaks that pinning (its binary
     #   cache is built against its own nixpkgs anyway).
-    doom-emacs = {
-      url = "github:marienz/nix-doom-emacs-unstraightened";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    doom-emacs.url = "github:marienz/nix-doom-emacs-unstraightened";
 
     # - Pango-capable Python for the Arabic Poem Noctalia widget renderer.
     #   No `inputs.nixpkgs.follows`: this flake has no nixpkgs input at all.
@@ -96,26 +93,25 @@
       ...
     }@inputs:
     let
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      system = "x86_64-linux";
+      nixpkgsConfig = {
+        # - Shared by standalone Home Manager and NixOS's useGlobalPkgs.
+        allowUnfreePredicate = _: true;
+        joypixels.acceptLicense = true;
+        android_sdk.accept_license = true;
+      };
+      pkgs = import nixpkgs {
+        inherit system;
+        config = nixpkgsConfig;
+        overlays = [ ];
+      };
     in
     {
       homeConfigurations = {
         nixos = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          extraSpecialArgs = {
-            inherit inputs;
-            system = pkgs.stdenv.hostPlatform.system;
-          };
-          modules = [
-            ./home/default.nix
-            ({ ... }: {
-              nixpkgs.config = {
-                allowUnfreePredicate = _: true;
-                joypixels.acceptLicense = true;
-                android_sdk.accept_license = true;
-              };
-            })
-          ];
+          extraSpecialArgs = { inherit inputs system; };
+          modules = [ ./home/default.nix ];
         };
       };
 
@@ -126,22 +122,17 @@
           ./hosts/nixos/default.nix
           home-manager.nixosModules.home-manager
           {
+            nixpkgs.config = nixpkgsConfig;
             home-manager.useGlobalPkgs = true;
-            # - home/default.nix needs the same inputs/system it gets via
-            #   extraSpecialArgs in the standalone home-manager flake above.
-            home-manager.extraSpecialArgs = {
-              inherit inputs;
-              system = pkgs.stdenv.hostPlatform.system;
-            };
+            home-manager.extraSpecialArgs = { inherit inputs system; };
             home-manager.users.abu_jandal = import ./home/default.nix;
           }
         ];
       };
 
-      formatter.${pkgs.stdenv.hostPlatform.system} =
-        nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nixfmt;
+      formatter.${system} = pkgs.nixfmt;
 
-      devShells.${pkgs.stdenv.hostPlatform.system} = {
+      devShells.${system} = {
         cc = import ./shells/cc.nix { inherit pkgs; };
         py = import ./shells/python.nix { inherit pkgs; };
         term-browser = import ./shells/term-browser.nix { inherit pkgs; };

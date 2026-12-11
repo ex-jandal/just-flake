@@ -79,12 +79,6 @@
   #   in /etc/shells and gets the nix dirs in PATH. Content is home-manager managed.
   programs.fish.enable = true;
 
-  # - Allow unfree system packages (matches the home-manager predicate; needed
-  #   for the NixOS closure to build unrar, obs, etc).
-  nixpkgs.config.allowUnfreePredicate = _: true;
-  # - JoyPixels emoji font separate license gate (same as home/default.nix).
-  nixpkgs.config.joypixels.acceptLicense = true;
-
   nix = {
     settings = {
       experimental-features = [
