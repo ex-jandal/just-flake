@@ -64,6 +64,8 @@
       font-awesome
       # - Inter (clean UI sans, nice complement to Rubik)
       inter
+      # - IBM Plex (full family: Sans, Serif, Mono)
+      ibm-plex
       # - absent from this nixpkgs snapshot: ttf-bitstream-vera, ttf-cairo,
       #   ttf-droid-sans, ttf-gabarito, ttf-sil-lateef, ttf-gnu-free-fonts,
       #   otf-space-grotesk
