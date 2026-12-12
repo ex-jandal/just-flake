@@ -42,6 +42,7 @@ command = fish -c tmux
 
 # --- Keybinds ---
 # Ghostty uses 'keybind' syntax
+keybind = clear
 #keybind = ctrl+c=copy_to_clipboard
 #keybind = page_up=scroll_page_up
 #keybind = page_down=scroll_page_down
