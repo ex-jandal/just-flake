@@ -173,6 +173,9 @@
 ;;   signals "void-function \(setf\ lsp--client-priority)" when rls is absent.
 ;;   Install the rls binary too if you want to actually switch to it.
 (with-eval-after-load 'lsp-mode
+  ;; dart-ts-mode derives from prog-mode, not dart-mode, so register its LSP id.
+  (add-to-list 'lsp-language-id-configuration '(dart-ts-mode . "dart"))
+
   (lsp-register-client
    (make-lsp-client
     :new-connection (lsp-stdio-connection '("basedpyright-langserver" "--stdio"))
@@ -190,6 +193,13 @@
     :new-connection (lsp-stdio-connection '("rls" "--stdio"))
     :activation-fn (lsp-activate-on "rust")
     :server-id 'rls)))
+
+;; Doom's LSP formatter misses Dart's dynamically registered formatting capability.
+(defun my-dart-use-sdk-formatter ()
+  "Keep Dart formatting on the SDK formatter provided by Apheleia."
+  (setq-local +format-with 'dart-format))
+
+(add-hook 'dart-ts-mode-hook #'my-dart-use-sdk-formatter)
 
 (after! rustic
   (setq rustic-analyzer-command '("lspmux" "client"))
