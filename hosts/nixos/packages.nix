@@ -173,6 +173,18 @@ in
   programs.helium.enable = true;
   programs.kdeconnect.enable = true;
 
+  programs = {
+    gamescope = {
+      enable = true;
+      capSysNice = true;
+    };
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+      extraPackages = [ pkgs.jdk ];
+    };
+  };
+
   programs.ghidra = {
     enable = true;
     package = pkgs.ghidra;

@@ -35,7 +35,10 @@
   # - GPU/driver placeholder — the original Arch box used open-source AMD
   #   (amdgpu/vulkan-radeon). On NixOS amdgpu needs no extra packages (mesa
   #   ships it); for NVIDIA set hardware.nvidia.* + videoDrivers = ["nvidia"].
-  hardware.graphics.enable = true;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
 
   # - Enable the Core GVfs Service (includes MTP and network backends by default)
   services.gvfs.enable = true;
