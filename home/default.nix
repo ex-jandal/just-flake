@@ -47,6 +47,7 @@
     ./modules/agentmemory.nix
     ./modules/lutris.nix
     ./modules/obs-studio.nix
+    ./modules/steam.nix
     ./modules/opencode.nix
     ./modules/codex.nix
     ./modules/android.nix

@@ -181,7 +181,10 @@ in
     steam = {
       enable = true;
       gamescopeSession.enable = true;
-      extraPackages = [ pkgs.jdk ];
+      extraPackages = with pkgs; [
+        jdk
+        openal
+      ];
     };
   };
 
