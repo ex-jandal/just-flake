@@ -302,6 +302,7 @@
         wirelesstools
         usbutils
         kismet
+        upx
       ];
 
       theme = with pkgs; [
