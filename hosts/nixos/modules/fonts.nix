@@ -10,6 +10,9 @@
     fontconfig.enable = true;
     fontconfig.defaultFonts.sansSerif = [ "Rubik" ];
     packages = with pkgs; [
+      corefonts
+      vista-fonts
+
       # - Nerd fonts (Arch: ttf-cascadia-code-nerd, ttf-cascadia-mono-nerd,
       #   ttf-jetbrains-mono-nerd, ttf-firacode-nerd, ttf-nerd-fonts-symbols)
       nerd-fonts.jetbrains-mono
