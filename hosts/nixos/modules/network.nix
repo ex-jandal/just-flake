@@ -2,6 +2,7 @@
 {
   # - Bluetooth
   hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
 
   networking = {
     hostName = "nixos";
@@ -145,7 +146,10 @@
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
     wantedBy = [ "multi-user.target" ];
-    path = [ pkgs.openresolv pkgs.wireguard-tools ];
+    path = [
+      pkgs.openresolv
+      pkgs.wireguard-tools
+    ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;

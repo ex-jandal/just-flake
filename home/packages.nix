@@ -234,7 +234,6 @@
         wireproxy
         impala
         rustnet
-        blueman
       ];
 
       game = with pkgs; [
