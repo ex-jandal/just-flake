@@ -186,6 +186,7 @@
       extras = with pkgs; [
         # - apps from the Arch inventory delta (see ARCH-INVENTORY.md §8)
         obsidian
+        video-downloader
         # waybar
         swaylock
         fuzzel
