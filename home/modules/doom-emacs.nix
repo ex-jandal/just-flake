@@ -117,6 +117,7 @@ in
       #   math and HTML output both work. The closure is large; swap for
       #   multimarkdown if that matters more than certainty.
       pandoc
+      perlPackages.LaTeXML
       bash-language-server
       fish-lsp
       shellcheck
