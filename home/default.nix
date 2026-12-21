@@ -22,7 +22,6 @@
     ./modules/sops.nix
     ./packages.nix
     ./modules/niri.nix
-    ./modules/noctalia.nix
     ./modules/fish.nix
     ./modules/starship.nix
     ./modules/nvim.nix
@@ -36,7 +35,7 @@
     ./modules/rofi.nix
     ./modules/yazi.nix
     ./modules/fastfetch.nix
-    ./modules/gtk-qt.nix
+    # ./modules/gtk-qt.nix
     ./modules/fontconfig.nix
     ./modules/zathura.nix
     ./modules/mpv.nix
@@ -53,6 +52,7 @@
     ./modules/android.nix
     ./modules/pi-coding-agent.nix
     ./modules/omp.nix
+    ./modules/duxlabs.nix
     # ./modules/qutebrowser.nix
   ];
 

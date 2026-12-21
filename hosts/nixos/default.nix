@@ -23,7 +23,7 @@
     ./hardware.nix
     ./modules/boot.nix
     ./modules/network.nix
-    ./modules/noctalia.nix
+    ./modules/greater.nix
     ./modules/services.nix
     ./modules/power-management.nix
     ./modules/fonts.nix
@@ -44,6 +44,19 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true; # - handles disk mounting
 
+  # - DMS battery widget talks to org.freedesktop.UPower on the system bus.
+  #   Without services.upower.enable there is no upower.service at all.
+  services.upower.enable = true;
+
+  # - Defaults from upstream DMS's NixOS module: accounts-daemon for the user
+  #   widget/settings, geoclue2 for location/weather, CUPS so DMS's printer
+  #   manager stops warning about localhost:631 connection refused.
+  #   power-profiles-daemon is intentionally NOT enabled: TLP owns the power
+  #   knobs (see modules/power-management.nix).
+  services.accounts-daemon.enable = true;
+  services.geoclue2.enable = true;
+  services.printing.enable = true;
+
   users.users.abu_jandal = {
     isNormalUser = true;
     shell = pkgs.fish;
@@ -54,6 +67,8 @@
       "audio"
       "docker"
       "libvirt"
+      # - DMS keystrokes plugin reads /dev/input/event* (mode root:input).
+      "input"
     ];
   };
 
@@ -101,10 +116,12 @@
       extra-substituters = [
         "https://noctalia.cachix.org"
         "https://doom-emacs-unstraightened.cachix.org"
+        "https://nix-cache.duxlabs.dev"
       ];
       extra-trusted-public-keys = [
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
+        "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
       ];
     };
   };

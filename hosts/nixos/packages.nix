@@ -75,6 +75,15 @@ in
     age
     sops
 
+    # - DMS notification test and plugins (prayerTimes) invoke notify-send;
+    #   the DMS daemon itself already owns org.freedesktop.Notifications.
+    libnotify
+    # - DMS keystrokes plugin: libinput debug-events is the primary input
+    #   stream, evtest is the single-device fallback, python3 scans devices.
+    libinput
+    evtest
+    python3
+
     # - pkexec apps must be in the SYSTEM profile, not home.packages: only
     #   systemProfile/share/polkit-1/actions is searched, and without the
     #   action pkexec strips DISPLAY so root GUI apps die. (gparted:

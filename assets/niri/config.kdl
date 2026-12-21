@@ -264,7 +264,7 @@ layout {
 // spawn-sh-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // spawn-sh-at-startup "jamesdsp --tray"
 // spawn-at-startup "qs" "-c" "noctalia-shell"
-spawn-at-startup "noctalia"
+// spawn-at-startup "noctalia"
 // spawn-at-startup "sleep 7s && pkill mako"
 
 // spawn-sh-at-startup "clipse -listen"
@@ -551,26 +551,26 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: Ghostty" { spawn-sh "ghostty"; }
     Mod+return hotkey-overlay-title="Open a Terminal: Foot" { spawn-sh "foot"; }
-    Mod+E hotkey-overlay-title="Open a File Manager: dolphin" { spawn-sh "dolphin"; }
-    Mod+Tab hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "noctalia msg panel-toggle launcher || pkill rofi || ~/./.config/rofi/launchers/type-2/launcher.sh"; }
-    Mod+N hotkey-overlay-title="Control center" { spawn-sh "noctalia msg panel-toggle control-center"; }
-    Mod+S hotkey-overlay-title="Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+E hotkey-overlay-title="Open a File Manager: dfiles" { spawn-sh "dfiles -n"; }
+    Mod+Tab hotkey-overlay-title="Run an Application: Rofi" { spawn-sh "dms ipc launcher toggle || pkill rofi || ~/./.config/rofi/launchers/type-2/launcher.sh"; }
+    Mod+N hotkey-overlay-title="Control center" { spawn-sh "dms ipc control-center toggle"; }
+    Mod+S hotkey-overlay-title="Settings" { spawn-sh "dms ipc settings toggle"; }
     Ctrl+Alt+R hotkey-overlay-title="Reload waybar" { spawn-sh "killall waybar && waybar"; }
-    Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "noctalia msg panel-toggle clipboard || pkill clipse || foot fish -c clipse"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: Hyprlock" { spawn-sh "noctalia msg session lock || hyprlock"; }
+    Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "dms ipc clipboard toggle || pkill clipse || foot fish -c clipse"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen: Dux-shell" { spawn-sh "dms ipc lock lock || hyprlock"; }
     Mod+A hotkey-overlay-title="Open AI side-bar" { spawn-sh "qs -c noctalia-shell ipc call plugin:assistant-panel toggle"; }
     // Mod+B hotkey-overlay-title="Restart bluetooth" { spawn-sh "systemctl --user stop pipewire wireplumber pipewire-pulse && sleep 1 && sudo systemctl restart bluetooth && sleep 1 && systemctl --user start pipewire wireplumber pipewire-pulse"; }
-    Mod+Escape hotkey-overlay-title="Logout menu" { spawn-sh "noctalia msg panel-toggle session || pkill rofi || ~/./.config/rofi/powermenu/type-1/powermenu.sh"; }
-    Mod+P hotkey-overlay-title="Pick a color from screen" { spawn-sh r#"niri msg pick-color | awk '$1 == "Hex:" { printf "%s", $2 }' | wl-copy"#; }
-    Mod+D hotkey-overlay-title="Toggle waybar visibility" {spawn-sh "noctalia msg bar-toggle || killall -SIGUSR1 waybar"; }
+    Mod+Escape hotkey-overlay-title="Logout menu" { spawn-sh "dms ipc powermenu toggle || pkill rofi || ~/./.config/rofi/powermenu/type-1/powermenu.sh"; }
+    Mod+P hotkey-overlay-title="Pick a color from screen" { spawn-sh r#"dms ipc color-picker toggle || niri msg pick-color | awk '$1 == "Hex:" { printf "%s", $2 }' | wl-copy"#; }
+    Mod+D hotkey-overlay-title="Toggle waybar visibility" {spawn-sh "dms ipc call bar toggleAutoHide index 0 || killall -SIGUSR1 waybar"; }
     Mod+M hotkey-overlay-title="Mime/type Manager "{spawn-sh "pkill mimo_manager || mimo_manager"; }
     Mod+B hotkey-overlay-title="Open Browser: Helium" {spawn-sh "helium"; }
 
-    Mod+Alt+K hotkey-overlay-title="Show-keys Input" { spawn-sh "qs -c noctalia-shell ipc call plugin:show-keys toggle"; }
+    Mod+Alt+K hotkey-overlay-title="Show-keys Input" { spawn-sh "dms ipc keystrokes toggle"; }
 
-    Mod+Shift+M hotkey-overlay-title="Screen Mirroring "{spawn-sh "~/.config/niri/monitor-mirroring.sh"; }
+    // Mod+Shift+M hotkey-overlay-title="Screen Mirroring "{spawn-sh "~/.config/niri/monitor-mirroring.sh"; }
     Mod+Shift+S hotkey-overlay-title="Screenshot take: flameshot "{spawn-sh "flameshot gui"; }
-    Mod+Slash hotkey-overlay-title="Help menu "{spawn-sh "noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"; } 
+    Mod+Slash hotkey-overlay-title="Help menu "{spawn-sh "dms ipc keybinds toggle niri"; } 
 
     Mod+Shift+D { toggle-debug-tint; }
 
@@ -581,12 +581,12 @@ binds {
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
-    XF86AudioRaiseVolume hotkey-overlay-title="Volume up" allow-when-locked=true { spawn-sh "noctalia msg volume-up || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
-    XF86AudioLowerVolume hotkey-overlay-title="Volume down" allow-when-locked=true { spawn-sh "noctalia msg volume-down || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
-    XF86AudioMute hotkey-overlay-title="Mute Volume"       allow-when-locked=true { spawn-sh "noctalia msg volume-mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioRaiseVolume hotkey-overlay-title="Volume up" allow-when-locked=true { spawn-sh "dms ipc audio increment 10 || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume hotkey-overlay-title="Volume down" allow-when-locked=true { spawn-sh "dms ipc audio decrement 10 || wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute hotkey-overlay-title="Mute Volume"       allow-when-locked=true { spawn-sh "dms ipc audio mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
     XF86AudioMicMute hotkey-overlay-title="Mute Mic"    allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
-    XF86MonBrightnessUp hotkey-overlay-title="Brightness up" allow-when-locked=true { spawn-sh "noctalia msg brightness-up || brightnessctl set 5%+"; }
-    XF86MonBrightnessDown hotkey-overlay-title="Brightness down" allow-when-locked=true { spawn-sh "noctalia msg brightness-down || brightnessctl set 5%-"; }
+    XF86MonBrightnessUp hotkey-overlay-title="Brightness up" allow-when-locked=true { spawn-sh "dms ipc brightness increment 10 || brightnessctl set 5%+"; }
+    XF86MonBrightnessDown hotkey-overlay-title="Brightness down" allow-when-locked=true { spawn-sh "dms ipc brightness decrement 10 || brightnessctl set 5%-"; }
 
     XF86AudioNext hotkey-overlay-title="Audio next" { spawn-sh "noctalia msg media next || playerctl next || playerctl position `bc <<< \"100 * $(playerctl metadata mpris:length) / 1000000 / 100\"`"; }
     XF86AudioPrev hotkey-overlay-title="Audio Previous" { spawn-sh "noctalia msg media previous || playerctl previous"; }
@@ -776,12 +776,12 @@ binds {
     // * adjust width as a percentage of screen width: "-10%" or "+10%"
     // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
     // set-column-width "100" will make the column occupy 200 physical screen pixels.
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
+    Mod+Minus { set-column-width "-5%"; }
+    Mod+Equal { set-column-width "+5%"; }
 
     // Finer height adjustments when in column with other windows.
-    Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
 
     // Move the focused window between the floating and the tiling layout.
     Mod+W       { toggle-window-floating; }
@@ -841,6 +841,12 @@ hotkey-overlay {
     skip-at-startup
 }
 
-include "noctalia.kdl"
+// include "noctalia.kdl"
+include "dms/colors.kdl"
+include "dms/alttab.kdl"
+include "dms/animations.kdl"
+include "dms/layout.kdl"
+include "dms/windowrules.kdl"
+include "dms/wpblur.kdl"
 
 include "monitor.kdl"
