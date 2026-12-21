@@ -179,7 +179,7 @@
         # signal-desktop
         # fluffychat
         legcord
-        # zapzap
+        zapzap
         # signal-cli
       ];
 
