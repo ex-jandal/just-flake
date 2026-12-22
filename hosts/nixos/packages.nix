@@ -90,6 +90,7 @@ in
     #   org.gnome.gparted, ettercap: org.pkexec.ettercap, meson:
     #   com.mesonbuild.install.)
     gparted
+    btrfs-progs
     exfatprogs
     ntfs3g
     ettercap

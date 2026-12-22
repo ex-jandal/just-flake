@@ -14,8 +14,12 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/d32ab3b2-d26f-446f-ac4d-d91b7953c8a0";
-      fsType = "ext4";
+    { device = "/dev/disk/by-uuid/ca90f8b2-e570-4602-bae8-2db0ba35dc9b";
+      fsType = "btrfs";
+      options = [
+        "rw" "noatime" "lazytime" "compress=zstd" "ssd"
+        "discard=async" "space_cache=v2" "subvol=/"
+      ];
     };
 
   fileSystems."/boot" =
