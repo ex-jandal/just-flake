@@ -122,6 +122,8 @@ in
     networkmanagerapplet
     wireguard-tools
 
+    ventoy-full-gtk
+
     linuxPackages.usbip
 
     waydroid-helper

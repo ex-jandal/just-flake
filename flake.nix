@@ -109,6 +109,9 @@
         allowUnfreePredicate = _: true;
         joypixels.acceptLicense = true;
         android_sdk.accept_license = true;
+        permittedInsecurePackages = [
+          "ventoy-gtk3-1.1.18"
+        ];
       };
       pkgs = import nixpkgs {
         inherit system;
