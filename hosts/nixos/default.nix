@@ -86,12 +86,12 @@
   #   fails with "ca.desrt.dconf: The name is not activatable".
   services.dbus.packages = [ pkgs.dconf ];
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 8 * 1024;
-    }
-  ];
+  # - ZRAM swap: compressed in-RAM swap (zstd), replaces the on-disk swapfile.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+    algorithm = "zstd";
+  };
 
   # - fish is the user's login shell — enable it at the NixOS level so it lands
   #   in /etc/shells and gets the nix dirs in PATH. Content is home-manager managed.

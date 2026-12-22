@@ -32,8 +32,8 @@ Package→NixOS mapping: `arch/pkgs-nixos-mapping.md`.
 | CPU | AMD **Ryzen 5 5625U** (8 threads) |
 | iGPU | AMD **Barcelo** `1002:15e7` (rev c2) — `amdgpu` driver — HP chassis `103c:8a1b` |
 | RAM | 19 GiB |
-| Swap | `/swapfile` 4 GiB (swap on ZRAM not used) |
-| Storage | ext4 `/` + vfat `/boot` (see §3) |
+| Swap | ZRAM 50% (zstd), no disk swap |
+| Storage | btrfs `/` + vfat `/boot` (see §3) |
 | Audio | AMD Renoir/Cezanne HDMI/DP Discrete Audio |
 
 GPU stack on Arch: `mesa`, `vulkan-radeon`, `lib32-mesa`, `lib32-vulkan-radeon`,
