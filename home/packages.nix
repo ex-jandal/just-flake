@@ -6,6 +6,37 @@
 # - mapped from `pacman -Qqe`/`-Qqm` + config refs. Unfree allowed via
 #   nixpkgs.config.allowUnfreePredicate in home/default.nix. AUR-only apps are
 #   not in nixpkgs; see README. Zen browser is enabled as a module above.
+let
+  # - corefonts/vista-fonts are unfree document fonts for LibreOffice only.
+  #   They are deliberately absent from fonts.packages (hosts/nixos/modules/
+  #   fonts.nix), so no other app can match them. This config adds their dirs
+  #   on top of the normal system config, and the wrapper below points only
+  #   LibreOffice at it via FONTCONFIG_FILE.
+  libreofficeWithMsFonts =
+    let
+      fontsConf = pkgs.makeFontsConf {
+        fontDirectories = with pkgs; [
+          corefonts
+          vista-fonts
+          liberation_ttf
+          carlito
+          caladea
+          amiri
+          noto-fonts
+        ];
+      };
+    in
+    pkgs.symlinkJoin {
+      name = "libreoffice-with-ms-fonts";
+      paths = [ pkgs.libreoffice ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+
+      postBuild = ''
+        wrapProgram $out/bin/libreoffice \
+          --set FONTCONFIG_FILE "${fontsConf}"
+      '';
+    };
+in
 {
   imports = [
     inputs.mimo_manager.homeManagerModules.default
@@ -76,7 +107,7 @@
         # - darkly: modern QStyle (fork of Lightly); qt6ct style=Darkly
         #   (lib/qt-6/plugins/styles/darkly6.so + kdecoration3 plugin)
         darkly
-        libreoffice
+        libreofficeWithMsFonts
         pdftk
         qpdf
         atool
