@@ -91,6 +91,7 @@ in
     #   com.mesonbuild.install.)
     gparted
     btrfs-progs
+    compsize
     exfatprogs
     ntfs3g
     ettercap
