@@ -114,12 +114,10 @@
       #   ~1000-derivation local compile (~30+ min). It is built against that
       #   flake's own nixpkgs, so only exact matches substitute.
       extra-substituters = [
-        "https://noctalia.cachix.org"
         "https://doom-emacs-unstraightened.cachix.org"
         "https://nix-cache.duxlabs.dev"
       ];
       extra-trusted-public-keys = [
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
         "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
       ];
