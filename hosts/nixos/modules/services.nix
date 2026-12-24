@@ -2,6 +2,7 @@
 {
   imports = [
     inputs.rusbmux.nixosModules.default
+    inputs.cast-helper.nixosModules.default
   ];
 
   # - daemons below are installed but DISABLED at boot, to keep VM idle memory
@@ -67,6 +68,11 @@
   # - avahi-daemon (Arch had this enabled, mDNS/DNS-SD). Kept enabled; revisit
   #   once systemd-resolved (Avahi) integration is decided.
   services.avahi.enable = true;
+
+  services.cast-helper = {
+    enable = true;
+    airPlayEnable = true; # optional: AirPlay through doubletake
+  };
 
   # - gamemode: user-level gamemoded service + gamemode.ini. The CLI lands in
   #   environment.systemPackages, so it does not need to be in home.packages.

@@ -37,6 +37,26 @@
         "type": "github"
       }
     },
+    "cast-helper": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797860296,
+        "narHash": "sha256-Jcp320de7LxRNLZnbcNbYAisd6in1Bo3qRfgUAsEJAU=",
+        "owner": "Conava",
+        "repo": "cast-helper",
+        "rev": "401fa3e724cab452f544ad2c3951b8e5a0be10e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Conava",
+        "repo": "cast-helper",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1788465171,
@@ -622,6 +642,7 @@
       "inputs": {
         "arabic-poem": "arabic-poem",
         "artcraft-launcher": "artcraft-launcher",
+        "cast-helper": "cast-helper",
         "dfiles": "dfiles",
         "dms": "dms",
         "doom-emacs": "doom-emacs",

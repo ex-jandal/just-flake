@@ -54,6 +54,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    cast-helper = {
+      url = "github:Conava/cast-helper";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     mimo_manager = {
       url = "github:ex-jandal/mimo-manager";
       inputs.nixpkgs.follows = "nixpkgs";
