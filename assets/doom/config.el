@@ -201,6 +201,26 @@
 
 (add-hook 'dart-ts-mode-hook #'my-dart-use-sdk-formatter)
 
+;; (syntax +flymake)
+(after! flymake
+  (remove-hook 'flymake-mode-hook #'flymake-popon-mode))
+
+;; inline text at the right side, from lsp-mode
+(after! lsp-ui
+  (setq lsp-ui-sideline-show-diagnostics nil))
+
+;; hide the docs popup
+(after! lsp-mode
+  (setq lsp-signature-auto-activate nil       ; no signature popup while typing
+        lsp-signature-render-documentation nil
+        lsp-eldoc-enable-hover nil))          ; no hover docs at the bottom
+
+(setq eldoc-display-functions nil)
+
+(after! flycheck
+  (setq flycheck-display-errors-function nil
+        flycheck-help-echo-function nil))
+
 (after! rustic
   (setq rustic-analyzer-command '("lspmux" "client"))
   )
