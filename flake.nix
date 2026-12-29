@@ -44,11 +44,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    artcraft-launcher = {
-      url = "github:storytold/craft-launcher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     rusbmux = {
       url = "github:abdubanna/rusbmux";
       inputs.nixpkgs.follows = "nixpkgs";
