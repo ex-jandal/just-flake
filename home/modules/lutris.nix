@@ -11,7 +11,7 @@
     winePackages = [ pkgs.wineWow64Packages.stagingFull ];
     # - pins lutris's default version to the store build, otherwise it downloads
     #   its own wine into ~/.cache/lutris and ignores the one above.
-    defaultWinePackage = pkgs.wineWow64Packages.stagingFull;
+    # defaultWinePackage = pkgs.wineWow64Packages.stagingFull;
     # - run *inside* the FHS sandbox, not on the user's PATH. gamemode is the
     #   client CLI; the gamemoded daemon is programs.gamemode in hosts/nixos.
     extraPackages = with pkgs; [
