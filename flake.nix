@@ -64,6 +64,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    blood-nix = {
+      url = "github:grisetio/blood-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     omp = {
       url = "github:nklmilojevic/omp-flake";
       inputs.nixpkgs.follows = "nixpkgs";

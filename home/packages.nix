@@ -40,9 +40,20 @@ in
 {
   imports = [
     inputs.mimo_manager.homeManagerModules.default
+    inputs.blood-nix.homeManagerModules.default
   ];
 
   programs.mimo_manager.enable = true;
+
+  programs.blood = {
+    enable = true;
+    extraPackages = [ pkgs.wasmtime ];
+
+    skill = {
+      enable = true;
+      targets.opencode = false;
+    };
+  };
 
   home.packages =
     let

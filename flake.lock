@@ -15,6 +15,26 @@
         "type": "github"
       }
     },
+    "blood-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798490942,
+        "narHash": "sha256-a7icf1pAnFuANuhRRPE9kCBW4uZ6wlInkS/Px3CdXcU=",
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "rev": "b4b672b9362f8decec30203eb5aaf5cc40149a58",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grisetio",
+        "repo": "blood-nix",
+        "type": "github"
+      }
+    },
     "cast-helper": {
       "inputs": {
         "nixpkgs": [
@@ -585,6 +605,7 @@
     "root": {
       "inputs": {
         "arabic-poem": "arabic-poem",
+        "blood-nix": "blood-nix",
         "cast-helper": "cast-helper",
         "dfiles": "dfiles",
         "dms": "dms",
