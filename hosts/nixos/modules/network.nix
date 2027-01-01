@@ -171,4 +171,6 @@
     enable = true;
     enableTor = true;
   };
+
+  programs.haguichi.enable = true;
 }
