@@ -40,10 +40,12 @@ in
 {
   imports = [
     inputs.mimo_manager.homeManagerModules.default
+    inputs.nixgen.homeManagerModules.default
     inputs.blood-nix.homeManagerModules.default
   ];
 
   programs.mimo_manager.enable = true;
+  programs.nixgen.enable = true;
 
   programs.blood = {
     enable = true;

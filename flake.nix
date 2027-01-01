@@ -59,6 +59,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixgen = {
+      url = "github:ex-jandal/nixgen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pi-agent = {
       url = "github:ChauDucToan/pi-flake";
       inputs.nixpkgs.follows = "nixpkgs";
