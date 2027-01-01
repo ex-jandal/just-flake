@@ -75,6 +75,8 @@ in
     age
     sops
 
+    home-manager
+
     # - DMS notification test and plugins (prayerTimes) invoke notify-send;
     #   the DMS daemon itself already owns org.freedesktop.Notifications.
     libnotify
