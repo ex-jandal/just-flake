@@ -164,6 +164,7 @@ in
       marksman
 
       vulkan-loader
+      mimalloc
 
       glibc
       glibc_multi
