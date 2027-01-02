@@ -1,5 +1,7 @@
 {
+  lib,
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -30,6 +32,8 @@
     ./modules/audio.nix
     ./modules/android.nix
     ./packages.nix
+
+    inputs.ncro.nixosModules.default
   ];
 
   # - GPU/driver placeholder — the original Arch box used open-source AMD
@@ -97,6 +101,35 @@
   #   in /etc/shells and gets the nix dirs in PATH. Content is home-manager managed.
   programs.fish.enable = true;
 
+  services.ncro = {
+    enable = true;
+    settings = {
+      server.listen = "127.0.0.1:6767";
+      upstreams = [
+        {
+          url = "https://cache.nixos.org";
+          public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
+        }
+
+        {
+          url = "https://nix-community.cachix.org";
+          public_key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+        }
+
+        {
+          url = "https://doom-emacs-unstraightened.cachix.org";
+          public_key = "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4=";
+        }
+
+        {
+          url = "https://nix-cache.duxlabs.dev";
+          public_key = "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=";
+        }
+      ];
+      logging.timestamps = false;
+    };
+  };
+
   nix = {
     settings = {
       experimental-features = [
@@ -109,18 +142,7 @@
       download-attempts = 10;
       http-connections = 16;
 
-      # - Noctalia binary cache (kept separate from the flake's nixConfig).
-      # - doom-emacs-unstraightened cache: without it the first Doom build is a
-      #   ~1000-derivation local compile (~30+ min). It is built against that
-      #   flake's own nixpkgs, so only exact matches substitute.
-      extra-substituters = [
-        "https://doom-emacs-unstraightened.cachix.org"
-        "https://nix-cache.duxlabs.dev"
-      ];
-      extra-trusted-public-keys = [
-        "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
-        "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
-      ];
+      extra-substituters = lib.mkForce [ "http://127.0.0.1:6767" ];
     };
   };
 

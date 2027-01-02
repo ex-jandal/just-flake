@@ -517,6 +517,26 @@
         "type": "github"
       }
     },
+    "ncro": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798161819,
+        "narHash": "sha256-seIR4yVCQcCjETPQPBMjF0gS7pNZtLJbB8IgsEXSSMk=",
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "rev": "45aa2149b43dee4f14e149999e6553194c0e20c1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -657,6 +677,7 @@
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
         "mimo_manager": "mimo_manager",
+        "ncro": "ncro",
         "nix-index-database": "nix-index-database",
         "nixgen": "nixgen",
         "nixpkgs": "nixpkgs_2",
